@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>حاسبة التمويل - إسكان الرؤيا البيضاء</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a3a52;
+            --secondary-color: #d4af37;
+            --accent-color: #2c5f7f;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+            --border-radius: 20px;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(26, 58, 82, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--white);
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .hamburger-menu:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            background: var(--primary-color);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .mobile-menu-header .logo {
+            flex: 1;
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .close-menu:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu-content {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .mobile-menu-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .mobile-menu-link:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-link i:first-child {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-menu-dropdown {
+            position: relative;
+        }
+
+        .mobile-dropdown-menu {
+            background: var(--bg-light);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .mobile-dropdown-menu.active {
+            display: block;
+        }
+
+        .mobile-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem 0.75rem 3rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .mobile-dropdown-item:hover {
+            background: rgba(212,175,55,0.1);
+            color: var(--primary-color);
+        }
+
+        .mobile-dropdown-item i {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--white);
+            min-width: 200px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .dropdown-item i {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 50vh;
+            min-height: 350px;
+            margin-top: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 2;
+            position: relative;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 400;
+            animation: fadeInUp 1s 0.2s backwards;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 4rem 2rem;
+            background: transparent;
+        }
+
+        .calculator-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .calculator-form-container {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .calculator-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .calculator-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 60%;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .calculator-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Calculator Form */
+        .calculator-form {
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .value-display {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            background: rgba(44,95,127,0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+        }
+
+        .input-with-currency {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-with-currency .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: var(--white);
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .input-with-currency .form-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.15);
+            transform: translateY(-2px);
+        }
+
+        .currency-symbol {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Input Options */
+        .input-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .input-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .input-option:hover {
+            background: rgba(212,175,55,0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-option.active {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+        }
+
+        .option-radio {
+            display: none;
+        }
+
+        .option-label {
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        /* Range Slider */
+        .range-group {
+            margin-top: 1rem;
+        }
+
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-range {
+            flex: 1;
+            height: 10px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            outline: none;
+            -webkit-appearance: none;
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 26px;
+            height: 26px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .form-range::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+        }
+
+        .range-input {
+            width: 80px;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            background: var(--white);
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .range-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.15);
+        }
+
+        /* Dropdown Styles */
+        .dropdown-group {
+            margin-bottom: 2rem;
+        }
+
+        .dropdown-select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: var(--white);
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .dropdown-select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Checkbox Grid Styles */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .checkbox-group:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .checkbox-input {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--secondary-color);
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        .checkbox-comment {
+            position: absolute;
+            top: -8px;
+            right: 12px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(212,175,55,0.3);
+        }
+
+        /* Calculator Result */
+        .calculator-result {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .result-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .result-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--white);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .result-subtext {
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .result-details {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .result-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-detail:last-child {
+            border-bottom: none;
+        }
+
+        .result-detail-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .result-detail-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* Banks Section */
+        .banks-section {
+            padding: 4rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .banks-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .banks-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .banks-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .banks-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .banks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .bank-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bank-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary-color);
+        }
+
+        .bank-card.active {
+            border-color: var(--secondary-color);
+            background: linear-gradient(135deg, var(--white) 0%, rgba(212,175,55,0.05) 100%);
+        }
+
+        .bank-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .bank-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .bank-info {
+            flex: 1;
+        }
+
+        .bank-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .bank-rate {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .bank-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--bg-light);
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-item i {
+            color: var(--secondary-color);
+            width: 20px;
+        }
+
+        .bank-documents {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .documents-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .documents-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .document-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .document-item i {
+            color: var(--accent-color);
+            width: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary-color);
+            padding-right: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            z-index: 999;
+            transition: all 0.3s;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.6);
+            animation: none;
+        }
+
+        .whatsapp-btn i {
+            color: var(--white);
+            font-size: 2.2rem;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .calculator-result {
+                position: static;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .banks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .calculator-form-container {
+                padding: 2rem;
+            }
+
+            .calculator-title {
+                font-size: 1.8rem;
+            }
+
+            .result-value {
+                font-size: 2.5rem;
+            }
+
+            .input-options {
+                flex-direction: column;
+            }
+            
+            .input-option {
+                flex: none;
+            }
+            
+            .bank-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .banks-title {
+                font-size: 2rem;
+            }
+        }
+        /* Navbar Styles - محسّن */
+        .navbar {
+            background: rgba(26, 58, 82, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .navbar-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary-color), #e8c64a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.6rem 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.9;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            color: var(--secondary-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link i:first-child {
+            font-size: 1rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        .nav-link .fa-chevron-down {
+            font-size: 0.75rem;
+            transition: transform 0.3s;
+        }
+
+        .dropdown:hover .nav-link .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <span>ERB</span>
+                </div>
+                <span class="logo-text">إسكان الرؤيا البيضاء</span>
+            </a>
+
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="dropdown">
+                    <a href="property-list.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-building"></i>
+                        العقارات
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="department.html" class="dropdown-item">
+                            <i class="fas fa-building"></i>
+                            شقق
+                        </a>
+                        <a href="villas.html" class="dropdown-item">
+                            <i class="fas fa-home"></i>
+                            فلل
+                        </a>
+                        <a href="lands.html" class="dropdown-item">
+                            <i class="fas fa-map"></i>
+                            أراضي
+                        </a>
+                        <a href="residential.html" class="dropdown-item">
+                            <i class="fas fa-city"></i>
+                            مشروع سكني
+                        </a>
+                        <a href="industrial.html" class="dropdown-item">
+                            <i class="fas fa-industry"></i>
+                            صناعي
+                        </a>
+                    </div>
+                </li>
+                <li><a href="calculator.html" class="nav-link"><i class="fas fa-calculator"></i> حاسبة التمويل</a></li>
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                <li><a href="blog.html" class="nav-link"><i class="fas fa-blog"></i> المدونة</a></li>
+                <li><a href="case-studies.html" class="nav-link"><i class="fas fa-file-alt"></i> دراسات الحاله</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> تعرف علينا</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span>ERB</span>
+                </div>
+                <span class="logo-text">إسكان الرؤيا البيضاء</span>
+            </div>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-link">
+                <i class="fas fa-home"></i>
+                الرئيسية
+            </a>
+            <div class="mobile-menu-dropdown">
+                <button class="mobile-menu-link dropdown-toggle">
+                    <i class="fas fa-building"></i>
+                    العقارات
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-menu">
+                    <a href="department.html" class="mobile-dropdown-item">
+                        <i class="fas fa-building"></i>
+                        شقق
+                    </a>
+                    <a href="villas.html" class="mobile-dropdown-item">
+                        <i class="fas fa-home"></i>
+                        فلل
+                    </a>
+                    <a href="lands.html" class="mobile-dropdown-item">
+                        <i class="fas fa-map"></i>
+                        أراضي
+                    </a>
+                    <a href="residential.html" class="mobile-dropdown-item">
+                        <i class="fas fa-city"></i>
+                        مشروع سكني
+                    </a>
+                    <a href="industrial.html" class="mobile-dropdown-item">
+                        <i class="fas fa-industry"></i>
+                        صناعي
+                    </a>
+                </div>
+            </div>
+            <a href="calculator.html" class="mobile-menu-link">
+                <i class="fas fa-calculator"></i>
+                حاسبة التمويل
+            </a>
+            <a href="dashboard.html" class="mobile-menu-link">
+                <i class="fas fa-tachometer-alt"></i>
+                لوحة التحكم
+            </a>
+            <a href="blog.html" class="mobile-menu-link">
+                <i class="fas fa-blog"></i>
+                المدونة
+            </a>
+<a href="case-studies.html" class="mobile-menu-link">
+    <i class="fas fa-file-alt"></i>
+    دراسات الحالة
+</a>
+<a href="about.html" class="mobile-menu-link">
+    <i class="fas fa-info-circle"></i>
+    تعرف علينا
+</a>
+            <a href="contact.html" class="mobile-menu-link">
+                <i class="fas fa-envelope"></i>
+                اتصل بنا
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">حاسبة التمويل الذكية</h1>
+            <p class="hero-subtitle">احسب قسطك الشهري بدقة وسهولة لتخطيط مالي أفضل</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="calculator-container">
+            <!-- Calculator Form -->
+            <div class="calculator-form-container">
+                <div class="calculator-header">
+                    <h2 class="calculator-title">حاسبة التمويل العقاري</h2>
+                    <p class="calculator-subtitle">املأ البيانات التالية لحساب القسط الشهري المناسب لميزانيتك</p>
+                </div>
+
+                <div class="calculator-form">
+                    <!-- سعر العقار -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span>سعر العقار</span>
+                            <span class="value-display" id="priceDisplay">- ريال</span>
+                        </label>
+                        <div class="input-with-currency">
+                            <input type="number" id="propertyPriceInput" class="form-input" placeholder="100000" min="300000" max="5000000">
+                            <span class="currency-symbol">ريال</span>
+                        </div>
+                    </div>
+
+                    <!-- الدفعة الأولى -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span>الدفعة الأولى</span>
+                            <span class="value-display" id="downPaymentDisplay">-</span>
+                        </label>
+                        
+                        <div class="input-options">
+                            <div class="input-option active" data-option="percentage">
+                                <input type="radio" name="downPaymentType" id="percentageOption" class="option-radio" checked>
+                                <label for="percentageOption" class="option-label">
+                                    <i class="fas fa-percentage"></i>
+                                    نسبة مئوية
+                                </label>
+                            </div>
+                            <div class="input-option" data-option="amount">
+                                <input type="radio" name="downPaymentType" id="amountOption" class="option-radio">
+                                <label for="amountOption" class="option-label">
+                                    <i class="fas fa-money-bill"></i>
+                                    مبلغ ثابت
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="range-group">
+                            <div class="range-container">
+                                <input type="range" id="downPayment" class="form-range" min="10" max="50" step="5" value="20">
+                                <input type="number" id="downPaymentInput" class="range-input" value="20" min="10" max="50">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مدة التمويل -->
+                    <div class="dropdown-group">
+                        <label class="form-label">
+                            <span>مدة التمويل</span>
+                            <span class="value-display" id="periodDisplay">1 سنة</span>
+                        </label>
+                        <select id="financingPeriod" class="dropdown-select">
+                            <option value="1">1 سنة</option>
+                            <option value="2">2 سنوات</option>
+                            <option value="3">3 سنوات</option>
+                            <option value="4">4 سنوات</option>
+                            <option value="5">5 سنوات</option>
+                            <option value="6">6 سنوات</option>
+                            <option value="7">7 سنوات</option>
+                            <option value="8">8 سنوات</option>
+                            <option value="9">9 سنوات</option>
+                            <option value="10">10 سنوات</option>
+                        </select>
+                    </div>
+
+                    <!-- نسبة الربح -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span>نسبة الربح السنوية</span>
+                            <span class="value-display" id="rateDisplay">4.5%</span>
+                        </label>
+                        <div class="range-group">
+                            <div class="range-container">
+                                <input type="range" id="profitRate" class="form-range" min="3" max="8" step="0.25" value="4.5">
+                                <input type="number" id="profitRateInput" class="range-input" value="4.5" min="3" max="8" step="0.25">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- خيارات إضافية - جنباً إلى جنب -->
+                    <div class="checkbox-grid">
+                        <div class="checkbox-group">
+                            <span class="checkbox-comment">موصى به</span>
+                            <input type="checkbox" id="includeInsurance" class="checkbox-input" checked>
+                            <label for="includeInsurance" class="checkbox-label">
+                                <i class="fas fa-shield-alt" style="color: var(--accent-color); margin-left: 0.5rem;"></i>
+                                تأمين التمويل
+                                <br>
+                                <small style="color: var(--text-light); font-weight: 500;">+1% سنويًا</small>
+                            </label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="includeFees" class="checkbox-input">
+                            <label for="includeFees" class="checkbox-label">
+                                <i class="fas fa-file-invoice-dollar" style="color: var(--accent-color); margin-left: 0.5rem;"></i>
+                                رسوم الإجراءات
+                                <br>
+                                <small style="color: var(--text-light); font-weight: 500;">+5,000 ريال</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculator Result -->
+            <div class="calculator-result">
+                <div class="result-header">
+                    <div class="result-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="result-label">القسط الشهري المتوقع</div>
+                    <div class="result-value" id="monthlyPayment">- ريال</div>
+                    <div class="result-subtext">تقدير تقريبي - قد تختلف الأرقام الفعلية</div>
+                </div>
+
+                <div class="result-details">
+                    <div class="result-detail">
+                        <div class="result-detail-label">مبلغ التمويل</div>
+                        <div class="result-detail-value" id="financingAmount">- ريال</div>
+                    </div>
+                    <div class="result-detail">
+                        <div class="result-detail-label">إجمالي المبلغ</div>
+                        <div class="result-detail-value" id="totalAmount">- ريال</div>
+                    </div>
+                    <div class="result-detail">
+                        <div class="result-detail-label">إجمالي الربح</div>
+                        <div class="result-detail-value" id="totalProfit">- ريال</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banks Section -->
+    <section class="banks-section">
+        <div class="banks-container">
+            <div class="banks-header">
+                <h2 class="banks-title">البنوك والبرامج التمويلية</h2>
+                <p class="banks-subtitle">اختر البنك المناسب لمتطلباتك وشاهد الأرقام تتغير تلقائياً في الحاسبة</p>
+            </div>
+
+            <div class="banks-grid" id="banksGrid">
+                <!-- البنك الأهلي -->
+                <div class="bank-card" data-bank="alahli" data-rate="3.5">
+                    <div class="bank-header">
+                        <div class="bank-icon">🏦</div>
+                        <div class="bank-info">
+                            <h3 class="bank-name">البنك الأهلي</h3>
+                            <div class="bank-rate">3.50% نسبة الفائدة</div>
+                        </div>
+                    </div>
+                    <div class="bank-features">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                تمويل يصل إلى 5 ملايين ريال
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                مدة تمويل تصل إلى 25 سنة
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                نسبة تمويل تصل إلى 90%
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bank-documents">
+                        <h4 class="documents-title">
+                            <i class="fas fa-file-alt"></i>
+                            الأوراق المطلوبة
+                        </h4>
+                        <ul class="documents-list">
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                صورة الهوية الوطنية
+                            </li>
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                كشف حساب 3 أشهر
+                            </li>
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                عقد العمل أو السجل التجاري
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- البنك السعودي الفرنسي -->
+                <div class="bank-card" data-bank="fransi" data-rate="3.75">
+                    <div class="bank-header">
+                        <div class="bank-icon">🏛️</div>
+                        <div class="bank-info">
+                            <h3 class="bank-name">البنك السعودي الفرنسي</h3>
+                            <div class="bank-rate">3.75% نسبة الفائدة</div>
+                        </div>
+                    </div>
+                    <div class="bank-features">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                تمويل يصل إلى 4 ملايين ريال
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                مدة تمويل تصل إلى 20 سنة
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                نسبة تمويل تصل إلى 85%
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bank-documents">
+                        <h4 class="documents-title">
+                            <i class="fas fa-file-alt"></i>
+                            الأوراق المطلوبة
+                        </h4>
+                        <ul class="documents-list">
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                صورة الهوية الوطنية
+                            </li>
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                كشف حساب 6 أشهر
+                            </li>
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                عقد العمل أو السجل التجاري
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- بنك الرياض -->
+                <div class="bank-card" data-bank="riyad" data-rate="3.6">
+                    <div class="bank-header">
+                        <div class="bank-icon">🏢</div>
+                        <div class="bank-info">
+                            <h3 class="bank-name">بنك الرياض</h3>
+                            <div class="bank-rate">3.60% نسبة الفائدة</div>
+                        </div>
+                    </div>
+                    <div class="bank-features">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                تمويل يصل إلى 6 ملايين ريال
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                مدة تمويل تصل إلى 30 سنة
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                نسبة تمويل تصل إلى 95%
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bank-documents">
+                        <h4 class="documents-title">
+                            <i class="fas fa-file-alt"></i>
+                            الأوراق المطلوبة
+                        </h4>
+                        <ul class="documents-list">
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                صورة الهوية الوطنية
+                            </li>
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                كشف حساب 3 أشهر
+                            </li>
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                عقد العمل أو السجل التجاري
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- البنك العربي -->
+                <div class="bank-card" data-bank="arabi" data-rate="3.9">
+                    <div class="bank-header">
+                        <div class="bank-icon">🏤</div>
+                        <div class="bank-info">
+                            <h3 class="bank-name">البنك العربي</h3>
+                            <div class="bank-rate">3.90% نسبة الفائدة</div>
+                        </div>
+                    </div>
+                    <div class="bank-features">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                تمويل يصل إلى 3 ملايين ريال
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                مدة تمويل تصل إلى 15 سنة
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                نسبة تمويل تصل إلى 80%
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bank-documents">
+                        <h4 class="documents-title">
+                            <i class="fas fa-file-alt"></i>
+                            الأوراق المطلوبة
+                        </h4>
+                        <ul class="documents-list">
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                صورة الهوية الوطنية
+                            </li>
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                كشف حساب 3 أشهر
+                            </li>
+                            <li class="document-item">
+                                <i class="fas fa-file"></i>
+                                عقد العمل أو السجل التجاري
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <a href="#" class="footer-link">
+                    <i class="fas fa-map-marker-alt"></i>
+                    جدة، المملكة العربية السعودية
+                </a>
+                <a href="tel:+966552299994" class="footer-link">
+                    <i class="fas fa-phone"></i>
+                    +966 55 229 9994
+                </a>
+                <a href="mailto:eskanalroayaalbayda@gmail.com" class="footer-link">
+                    <i class="fas fa-envelope"></i>
+                    eskanalroayaalbayda@gmail.com
+                </a>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61582482845487" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.snapchat.com/@erbjeddah" target="_blank" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                    <a href="https://www.tiktok.com/@erbjeddah" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://x.com/ERBjeddah" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/@ERBjeddah" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="index.html" class="footer-link"><i class="fas fa-home"></i>الرئيسية</a>
+                <a href="property-list.html" class="footer-link"><i class="fas fa-building"></i>العقارات</a>
+                <a href="calculator.html" class="footer-link"><i class="fas fa-calculator"></i>حاسبة التمويل</a>
+                <a href="contact.html" class="footer-link"><i class="fas fa-envelope"></i>اتصل بنا</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>النشرة الإخبارية</h3>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 1rem;">اشترك في نشرتنا الإخبارية للحصول على آخر العروض والعقارات الجديدة</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="بريدك الإلكتروني">
+                    <button type="submit">اشتراك</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 إسكان الرؤيا البيضاء - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send?phone=966552299994" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Elements
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMenu = document.getElementById('closeMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileDropdownToggles = document.querySelectorAll('.mobile-menu-dropdown .dropdown-toggle');
+
+            // Open mobile menu
+            hamburgerMenu.addEventListener('click', function() {
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            // Close mobile menu
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Close all dropdowns
+                document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+            }
+
+            closeMenu.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+            // Mobile dropdown functionality
+            mobileDropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const dropdownMenu = this.nextElementSibling;
+                    dropdownMenu.classList.toggle('active');
+                });
+            });
+
+            // Calculator functionality
+            function formatNumber(num) {
+                return new Intl.NumberFormat('ar-SA').format(num);
+            }
+
+            function calculatePayment() {
+                const price = parseInt(document.getElementById('propertyPriceInput').value) || 0;
+                const downPaymentPercent = parseInt(document.getElementById('downPayment').value);
+                const years = parseInt(document.getElementById('financingPeriod').value);
+                const rate = parseFloat(document.getElementById('profitRate').value);
+                const includeInsurance = document.getElementById('includeInsurance').checked;
+                const includeFees = document.getElementById('includeFees').checked;
+                const isAmountOption = document.getElementById('amountOption').checked;
+
+                // إذا لم يتم إدخال سعر العقار، لا تقم بالحساب
+                if (price === 0) {
+                    document.getElementById('priceDisplay').textContent = '- ريال';
+                    document.getElementById('downPaymentDisplay').textContent = '-';
+                    document.getElementById('monthlyPayment').textContent = '- ريال';
+                    document.getElementById('financingAmount').textContent = '- ريال';
+                    document.getElementById('totalAmount').textContent = '- ريال';
+                    document.getElementById('totalProfit').textContent = '- ريال';
+                    return;
+                }
+
+                let downPayment;
+                if (isAmountOption) {
+                    // استخدام المبلغ الثابت
+                    downPayment = Math.round((price * downPaymentPercent) / 100);
+                } else {
+                    // استخدام النسبة المئوية
+                    downPayment = (price * downPaymentPercent) / 100;
+                }
+
+                let financingAmount = price - downPayment;
+                
+                // Add fees if selected
+                if (includeFees) {
+                    financingAmount += 5000;
+                }
+                
+                // Adjust rate if insurance is included
+                let adjustedRate = rate;
+                if (includeInsurance) {
+                    adjustedRate += 1; // Add 1% for insurance
+                }
+                
+                const monthlyRate = adjustedRate / 100 / 12;
+                const numberOfPayments = years * 12;
+
+                let monthlyPayment;
+                if (monthlyRate === 0) {
+                    monthlyPayment = financingAmount / numberOfPayments;
+                } else {
+                    monthlyPayment = financingAmount * 
+                        (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
+                        (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+                }
+
+                const totalAmount = monthlyPayment * numberOfPayments;
+                const totalProfit = totalAmount - financingAmount;
+
+                // Update displays
+                document.getElementById('priceDisplay').textContent = formatNumber(price) + ' ريال';
+                
+                if (isAmountOption) {
+                    document.getElementById('downPaymentDisplay').textContent = 
+                        formatNumber(downPayment) + ' ريال';
+                } else {
+                    document.getElementById('downPaymentDisplay').textContent = 
+                        downPaymentPercent + '% (' + formatNumber(downPayment) + ' ريال)';
+                }
+                
+                document.getElementById('periodDisplay').textContent = years + ' سنة';
+                document.getElementById('rateDisplay').textContent = rate + '%';
+                document.getElementById('monthlyPayment').textContent = formatNumber(Math.round(monthlyPayment)) + ' ريال';
+                document.getElementById('financingAmount').textContent = formatNumber(Math.round(financingAmount)) + ' ريال';
+                document.getElementById('totalAmount').textContent = formatNumber(Math.round(totalAmount)) + ' ريال';
+                document.getElementById('totalProfit').textContent = formatNumber(Math.round(totalProfit)) + ' ريال';
+            }
+
+            // Handle input options
+            function setupInputOptions() {
+                const options = document.querySelectorAll('.input-option');
+                
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        const optionType = this.dataset.option;
+                        
+                        // Remove active class from all options
+                        options.forEach(opt => opt.classList.remove('active'));
+                        // Add active class to clicked option
+                        this.classList.add('active');
+                        
+                        // Update radio button
+                        const radio = this.querySelector('.option-radio');
+                        radio.checked = true;
+                        
+                        calculatePayment();
+                    });
+                });
+            }
+
+            // Initialize calculator
+            setupInputOptions();
+            
+            // Add event listeners to all inputs
+            document.getElementById('propertyPriceInput').addEventListener('input', calculatePayment);
+            document.getElementById('downPayment').addEventListener('input', calculatePayment);
+            document.getElementById('downPaymentInput').addEventListener('input', calculatePayment);
+            document.getElementById('financingPeriod').addEventListener('change', calculatePayment);
+            document.getElementById('profitRate').addEventListener('input', calculatePayment);
+            document.getElementById('profitRateInput').addEventListener('input', calculatePayment);
+            
+            // Add event listeners to checkboxes
+            document.getElementById('includeInsurance').addEventListener('change', calculatePayment);
+            document.getElementById('includeFees').addEventListener('change', calculatePayment);
+            
+            // Sync down payment range and input
+            const downPaymentRange = document.getElementById('downPayment');
+            const downPaymentInput = document.getElementById('downPaymentInput');
+            
+            downPaymentRange.addEventListener('input', function() {
+                downPaymentInput.value = this.value;
+                calculatePayment();
+            });
+            
+            downPaymentInput.addEventListener('input', function() {
+                const min = parseInt(downPaymentRange.min);
+                const max = parseInt(downPaymentRange.max);
+                let value = parseInt(this.value) || min;
+                
+                if (value < min) value = min;
+                if (value > max) value = max;
+                
+                this.value = value;
+                downPaymentRange.value = value;
+                calculatePayment();
+            });
+
+            // Sync profit rate range and input
+            const profitRateRange = document.getElementById('profitRate');
+            const profitRateInput = document.getElementById('profitRateInput');
+            
+            profitRateRange.addEventListener('input', function() {
+                profitRateInput.value = this.value;
+                calculatePayment();
+            });
+            
+            profitRateInput.addEventListener('input', function() {
+                const min = parseFloat(profitRateRange.min);
+                const max = parseFloat(profitRateRange.max);
+                let value = parseFloat(this.value) || min;
+                
+                if (value < min) value = min;
+                if (value > max) value = max;
+                
+                this.value = value;
+                profitRateRange.value = value;
+                calculatePayment();
+            });
+
+            // Banks functionality
+            function setupBanks() {
+                const bankCards = document.querySelectorAll('.bank-card');
+                
+                bankCards.forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        const rate = parseFloat(this.dataset.rate);
+                        
+                        // Update the profit rate in the calculator
+                        document.getElementById('profitRate').value = rate;
+                        document.getElementById('profitRateInput').value = rate;
+                        
+                        // Recalculate payment
+                        calculatePayment();
+                        
+                        // Add active class to current card
+                        bankCards.forEach(c => c.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+            }
+
+            // Initialize banks
+            setupBanks();
+
+            // Load property data from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const propertyPrice = urlParams.get('price');
+            
+            if (propertyPrice) {
+                document.getElementById('propertyPriceInput').value = propertyPrice;
+                calculatePayment();
+            }
+        });
+    </script>
+</body>
+</html>

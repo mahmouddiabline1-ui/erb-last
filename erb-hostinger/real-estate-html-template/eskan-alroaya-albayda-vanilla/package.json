@@ -1,0 +1,33 @@
+{
+  "name": "eskan-alroaya-albayda-vanilla",
+  "version": "1.0.0",
+  "description": "Real estate marketing website built with vanilla HTML, CSS, and JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server .",
+    "build": "echo 'No build process needed for vanilla HTML/CSS/JS'",
+    "preview": "npx serve ."
+  },
+  "keywords": [
+    "real-estate",
+    "property",
+    "marketing",
+    "website",
+    "vanilla",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "إسكان الرؤيا البيضاء",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/eskan-alroaya-albayda-vanilla.git"
+  },
+  "homepage": "https://your-username.github.io/eskan-alroaya-albayda-vanilla"
+}

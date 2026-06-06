@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" href="images/logo.png" />
+    <title>مدير العقارات - إسكان الرؤيا البيضاء</title>
+    
+    <!-- Cairo Arabic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <span>ERB</span>
+                    </div>
+                    <span class="logo-text">إسكان الرؤيا البيضاء</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="about.html" class="nav-link">من نحن</a>
+                    <a href="properties.html" class="nav-link">العقارات</a>
+                    <a href="calculator.html" class="nav-link">حاسبة التمويل</a>
+                    <a href="contact.html" class="nav-link">اتصل بنا</a>
+                    <a href="dashboard.html" class="nav-link">لوحة التحكم</a>
+                    <a href="property-manager.html" class="nav-link active">مدير العقارات</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="cta-desktop">
+                    <a href="contact.html" class="btn btn-primary">ابدأ الآن</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" aria-label="القائمة">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu">
+                <nav class="nav-mobile">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="about.html" class="nav-link">من نحن</a>
+                    <a href="properties.html" class="nav-link">العقارات</a>
+                    <a href="calculator.html" class="nav-link">حاسبة التمويل</a>
+                    <a href="contact.html" class="nav-link">اتصل بنا</a>
+                    <a href="dashboard.html" class="nav-link">لوحة التحكم</a>
+                    <a href="property-manager.html" class="nav-link">مدير العقارات</a>
+                    <a href="contact.html" class="btn btn-primary mobile-cta">ابدأ الآن</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Manager Header -->
+        <section class="manager-header">
+            <div class="container">
+                <h1 class="manager-title">مدير العقارات</h1>
+                <p class="manager-description">إدارة شاملة للعقارات - إضافة، تعديل، وحذف العقارات بسهولة</p>
+            </div>
+        </section>
+
+        <div class="container manager-content">
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="action-bar-left">
+                    <button id="addPropertyBtn" class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        إضافة عقار جديد
+                    </button>
+                    <button id="exportDataBtn" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        تصدير البيانات
+                    </button>
+                </div>
+                <div class="action-bar-right">
+                    <div class="search-group">
+                        <input type="text" id="searchInput" placeholder="ابحث عن عقار..." class="search-input">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="all">جميع الحالات</option>
+                        <option value="للبيع">للبيع</option>
+                        <option value="للإيجار">للإيجار</option>
+                        <option value="مباع">مباع</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="propertiesGrid" class="properties-grid">
+                <!-- Properties will be loaded dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="empty-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="empty-title">لا توجد عقارات</h3>
+                <p class="empty-description">ابدأ بإضافة عقار جديد لإدارة عقاراتك</p>
+                <button id="addFirstPropertyBtn" class="btn btn-primary">إضافة أول عقار</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Property Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title">إضافة عقار جديد</h2>
+                <button id="closeModalBtn" class="close-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="propertyForm" class="property-form">
+                <div class="form-grid">
+                    <!-- Basic Info -->
+                    <div class="form-section">
+                        <h3 class="section-title">المعلومات الأساسية</h3>
+                        
+                        <div class="form-group">
+                            <label for="propertyId" class="form-label">رقم العقار *</label>
+                            <input type="number" id="propertyId" name="id" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyTitle" class="form-label">عنوان العقار *</label>
+                            <input type="text" id="propertyTitle" name="title" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyType" class="form-label">نوع العقار *</label>
+                            <select id="propertyType" name="type" class="form-select" required>
+                                <option value="">اختر نوع العقار</option>
+                                <option value="فيلا">فيلا</option>
+                                <option value="شقة">شقة</option>
+                                <option value="منزل">منزل</option>
+                                <option value="دوبلكس">دوبلكس</option>
+                                <option value="عمارة">عمارة</option>
+                                <option value="استوديو">استوديو</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyStatus" class="form-label">حالة العقار *</label>
+                            <select id="propertyStatus" name="status" class="form-select" required>
+                                <option value="">اختر حالة العقار</option>
+                                <option value="للبيع">للبيع</option>
+                                <option value="للإيجار">للإيجار</option>
+                                <option value="مباع">مباع</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Location & Price -->
+                    <div class="form-section">
+                        <h3 class="section-title">الموقع والسعر</h3>
+                        
+                        <div class="form-group">
+                            <label for="propertyLocation" class="form-label">المدينة *</label>
+                            <input type="text" id="propertyLocation" name="location" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyNeighborhood" class="form-label">الحي *</label>
+                            <input type="text" id="propertyNeighborhood" name="neighborhood" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyPrice" class="form-label">السعر *</label>
+                            <input type="text" id="propertyPrice" name="price" class="form-input" placeholder="مثال: 1,500,000 ريال" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyPriceValue" class="form-label">قيمة السعر (رقمية) *</label>
+                            <input type="number" id="propertyPriceValue" name="priceValue" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <!-- Property Details -->
+                    <div class="form-section">
+                        <h3 class="section-title">تفاصيل العقار</h3>
+                        
+                        <div class="form-group">
+                            <label for="propertyArea" class="form-label">المساحة *</label>
+                            <input type="text" id="propertyArea" name="area" class="form-input" placeholder="مثال: 150 م²" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyRooms" class="form-label">عدد الغرف *</label>
+                            <input type="number" id="propertyRooms" name="rooms" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyBathrooms" class="form-label">عدد دورات المياه *</label>
+                            <input type="number" id="propertyBathrooms" name="bathrooms" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyDescription" class="form-label">وصف العقار *</label>
+                            <textarea id="propertyDescription" name="description" class="form-textarea" rows="4" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Additional Details -->
+                    <div class="form-section">
+                        <h3 class="section-title">تفاصيل إضافية</h3>
+                        
+                        <div class="form-group">
+                            <label for="propertyYearBuilt" class="form-label">سنة البناء</label>
+                            <input type="number" id="propertyYearBuilt" name="yearBuilt" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyParking" class="form-label">مواقف السيارات</label>
+                            <input type="number" id="propertyParking" name="parking" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyFloor" class="form-label">الطابق</label>
+                            <input type="number" id="propertyFloor" name="floor" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyView" class="form-label">الإطلالة</label>
+                            <input type="text" id="propertyView" name="view" class="form-input">
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="propertyFurnished" name="furnished">
+                                <span class="checkbox-text">مفروش</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="propertyFeatured" name="featured">
+                                <span class="checkbox-text">عقار مميز</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Images -->
+                    <div class="form-section full-width">
+                        <h3 class="section-title">صور العقار</h3>
+                        
+                        <div class="form-group">
+                            <label for="propertyMainImage" class="form-label">الصورة الرئيسية *</label>
+                            <input type="url" id="propertyMainImage" name="mainImage" class="form-input" placeholder="رابط الصورة الرئيسية" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyImages" class="form-label">صور إضافية</label>
+                            <textarea id="propertyImages" name="images" class="form-textarea" rows="3" placeholder="أدخل روابط الصور مفصولة بفاصلة"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="form-section full-width">
+                        <h3 class="section-title">مميزات العقار</h3>
+                        
+                        <div class="features-container">
+                            <div class="features-input-group">
+                                <input type="text" id="featureInput" class="form-input" placeholder="أضف ميزة جديدة">
+                                <button type="button" id="addFeatureBtn" class="btn btn-secondary">إضافة</button>
+                            </div>
+                            <div id="featuresList" class="features-list">
+                                <!-- Features will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-outline">إلغاء</button>
+                    <button type="submit" id="saveBtn" class="btn btn-primary">حفظ العقار</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2 class="modal-title">تأكيد الحذف</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">هل أنت متأكد من حذف هذا العقار؟</p>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmCancelBtn" class="btn btn-outline">إلغاء</button>
+                <button id="confirmDeleteBtn" class="btn btn-danger">حذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <span>ERB</span>
+                        </div>
+                        <span class="logo-text">إسكان الرؤيا البيضاء</span>
+                    </div>
+                    <p class="footer-description">
+                        شركة تسويق عقاري رائدة في المملكة العربية السعودية، نقدم خدمات عقارية متخصصة وعالية الجودة.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="properties.html">العقارات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">خدماتنا</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">بيع العقارات</a></li>
+                        <li><a href="#services">شراء العقارات</a></li>
+                        <li><a href="#services">إدارة العقارات</a></li>
+                        <li><a href="#services">الاستشارات</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">تواصل معنا</h4>
+                    <div class="footer-contact">
+                        <p>جدة، المملكة العربية السعودية</p>
+                        <p>+966 50 123 4567</p>
+                        <p>info@eskan-alroaya.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 إسكان الرؤيا البيضاء. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/966501234567" class="whatsapp-btn" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.525 3.488" fill="currentColor"/>
+        </svg>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 19V5M5 12L12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/property-manager.js"></script>
+</body>
+</html>

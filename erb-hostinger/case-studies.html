@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>إسكان الرؤيا البيضاء - دراسات الحالة</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a3a52;
+            --secondary-color: #d4af37;
+            --accent-color: #2c5f7f;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(26, 58, 82, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--secondary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .hamburger-menu:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            background: var(--primary-color);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .mobile-menu-header .logo {
+            flex: 1;
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .close-menu:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu-content {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .mobile-menu-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .mobile-menu-link:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-link i:first-child {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-menu-dropdown {
+            position: relative;
+        }
+
+        .mobile-dropdown-menu {
+            background: var(--bg-light);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .mobile-dropdown-menu.active {
+            display: block;
+        }
+
+        .mobile-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem 0.75rem 3rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .mobile-dropdown-item:hover {
+            background: rgba(212,175,55,0.1);
+            color: var(--primary-color);
+        }
+
+        .mobile-dropdown-item i {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--white);
+            min-width: 200px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .dropdown-item i {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Case Studies Section - التصميم الجديد */
+        .case-studies-section {
+            padding: 6rem 2rem 4rem;
+            background: var(--white);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 5rem 0 2rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filter Buttons */
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Case Studies Grid - التصميم الجديد */
+        .case-studies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .card-title:hover {
+            color: var(--secondary-color);
+        }
+
+        .card-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .card-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* View All Button */
+        .view-all {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary-color);
+            padding-right: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .newsletter-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-input button {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-input button:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.1);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            z-index: 999;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.6);
+        }
+
+        .whatsapp-btn i {
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        /* تنسيقات متجاوبة */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: block;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+        /* Navbar Styles - محسّن */
+        .navbar {
+            background: rgba(26, 58, 82, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .navbar-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary-color), #e8c64a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.6rem 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.9;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            color: var(--secondary-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link i:first-child {
+            font-size: 1rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        .nav-link .fa-chevron-down {
+            font-size: 0.75rem;
+            transition: transform 0.3s;
+        }
+
+        .dropdown:hover .nav-link .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <span>ERB</span>
+                </div>
+                <span class="logo-text">إسكان الرؤيا البيضاء</span>
+            </a>
+
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="dropdown">
+                    <a href="property-list.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-building"></i>
+                        العقارات
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="department.html" class="dropdown-item">
+                            <i class="fas fa-building"></i>
+                            شقق
+                        </a>
+                        <a href="villas.html" class="dropdown-item">
+                            <i class="fas fa-home"></i>
+                            فلل
+                        </a>
+                        <a href="lands.html" class="dropdown-item">
+                            <i class="fas fa-map"></i>
+                            أراضي
+                        </a>
+                        <a href="residential.html" class="dropdown-item">
+                            <i class="fas fa-city"></i>
+                            مشروع سكني
+                        </a>
+                        <a href="industrial.html" class="dropdown-item">
+                            <i class="fas fa-industry"></i>
+                            صناعي
+                        </a>
+                    </div>
+                </li>
+                <li><a href="calculator.html" class="nav-link"><i class="fas fa-calculator"></i> حاسبة التمويل</a></li>
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                <li><a href="blog.html" class="nav-link"><i class="fas fa-blog"></i> المدونة</a></li>
+                <li><a href="case-studies.html" class="nav-link"><i class="fas fa-file-alt"></i> دراسات الحالة</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> تعرف علينا</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span>ERB</span>
+                </div>
+                <span class="logo-text">إسكان الرؤيا البيضاء</span>
+            </div>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-link">
+                <i class="fas fa-home"></i>
+                الرئيسية
+            </a>
+            <div class="mobile-menu-dropdown">
+                <button class="mobile-menu-link dropdown-toggle">
+                    <i class="fas fa-building"></i>
+                    العقارات
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-menu">
+                    <a href="department.html" class="mobile-dropdown-item">
+                        <i class="fas fa-building"></i>
+                        شقق
+                    </a>
+                    <a href="villas.html" class="mobile-dropdown-item">
+                        <i class="fas fa-home"></i>
+                        فلل
+                    </a>
+                    <a href="lands.html" class="mobile-dropdown-item">
+                        <i class="fas fa-map"></i>
+                        أراضي
+                    </a>
+                    <a href="residential.html" class="mobile-dropdown-item">
+                        <i class="fas fa-city"></i>
+                        مشروع سكني
+                    </a>
+                    <a href="industrial.html" class="mobile-dropdown-item">
+                        <i class="fas fa-industry"></i>
+                        صناعي
+                    </a>
+                </div>
+            </div>
+            <a href="calculator.html" class="mobile-menu-link">
+                <i class="fas fa-calculator"></i>
+                حاسبة التمويل
+            </a>
+            <a href="dashboard.html" class="mobile-menu-link">
+                <i class="fas fa-tachometer-alt"></i>
+                لوحة التحكم
+            </a>
+            <a href="blog.html" class="mobile-menu-link">
+                <i class="fas fa-blog"></i>
+                المدونة
+            </a>
+            <a href="case-studies.html" class="mobile-menu-link">
+                <i class="fas fa-file-alt"></i>
+                دراسات الحالة
+            </a>
+            <a href="about.html" class="mobile-menu-link">
+                <i class="fas fa-info-circle"></i>
+                تعرف علينا
+            </a>
+            <a href="contact.html" class="mobile-menu-link">
+                <i class="fas fa-envelope"></i>
+                اتصل بنا
+            </a>
+        </div>
+    </div>
+
+    <!-- Case Studies Section - التصميم الجديد -->
+    <section class="case-studies-section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">قصص نجاح عملائنا</h1>
+                <p class="section-subtitle">اكتشف كيف ساعدنا عملاءنا في تحقيق أحلامهم العقارية</p>
+            </div>
+
+            <!-- Filter -->
+            <div class="filter-container">
+                <button class="btn btn-primary" data-type="all">الكل</button>
+                <button class="btn btn-outline" data-type="residential">سكني</button>
+                <button class="btn btn-outline" data-type="commercial">تجاري</button>
+                <button class="btn btn-outline" data-type="investment">استثماري</button>
+            </div>
+
+            <!-- Case Studies Grid -->
+            <div class="case-studies-grid" id="case-studies">
+                <!-- Case Study 1 -->
+                <div class="card hover-lift" data-type="residential">
+                    <a href="case-study-detail.html?slug=salem-family" class="card-link"></a>
+                    <div class="card-image">
+                        <img src="#" alt="عائلة سالم">
+                        <div class="card-badge">سكني</div>
+                    </div>
+                    <h3 class="card-title">عائلة سالم - شقة في حي الروضة</h3>
+                    <p class="card-description">ساعدنا عائلة سالم في الحصول على شقة أحلامهم في حي الروضة بجدة مع تمويل ميسر من البنك الأهلي.</p>
+                    <a href="case-study-detail.html?slug=salem-family" class="btn btn-primary" style="width: 100%; text-align: center;">اقرأ القصة</a>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="card hover-lift" data-type="commercial">
+                    <a href="case-study-detail.html?slug=ahmed-shop" class="card-link"></a>
+                    <div class="card-image">
+                        <img src="#" alt="أحمد - محل تجاري">
+                        <div class="card-badge">تجاري</div>
+                    </div>
+                    <h3 class="card-title">أحمد - محل تجاري في حي الزهراء</h3>
+                    <p class="card-description">ساعدنا أحمد في الحصول على محل تجاري مثالي لبدء مشروعه الجديد مع أفضل عروض التمويل.</p>
+                    <a href="case-study-detail.html?slug=ahmed-shop" class="btn btn-primary" style="width: 100%; text-align: center;">اقرأ القصة</a>
+                </div>
+
+                <!-- Case Study 3 -->
+                <div class="card hover-lift" data-type="investment">
+                    <a href="case-study-detail.html?slug=mohammed-investment" class="card-link"></a>
+                    <div class="card-image">
+                        <img src="#" alt="محمد - استثمار عقاري">
+                        <div class="card-badge">استثماري</div>
+                    </div>
+                    <h3 class="card-title">محمد - استثمار عقاري</h3>
+                    <p class="card-description">استثمر محمد في مشروع سكني مميز وحصل على عائد استثماري جيد بمساعدة فريقنا.</p>
+                    <a href="case-study-detail.html?slug=mohammed-investment" class="btn btn-primary" style="width: 100%; text-align: center;">اقرأ القصة</a>
+                </div>
+
+                <!-- Case Study 4 -->
+                <div class="card hover-lift" data-type="residential">
+                    <a href="case-study-detail.html?slug=family-villa" class="card-link"></a>
+                    <div class="card-image">
+                        <div style="background: linear-gradient(135deg, var(--accent-color), var(--primary-color)); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                            فيلا عائلية
+                        </div>
+                        <div class="card-badge">سكني</div>
+                    </div>
+                    <h3 class="card-title">عائلة الراجحي - فيلا في حي الصفا</h3>
+                    <p class="card-description">حققنا حلم عائلة الراجحي في امتلاك فيلا فاخرة في حي الصفا مع تمويل متوافق مع الشريعة الإسلامية.</p>
+                    <a href="case-study-detail.html?slug=family-villa" class="btn btn-primary" style="width: 100%; text-align: center;">اقرأ القصة</a>
+                </div>
+
+                <!-- Case Study 5 -->
+                <div class="card hover-lift" data-type="commercial">
+                    <a href="case-study-detail.html?slug=restaurant" class="card-link"></a>
+                    <div class="card-image">
+                        <div style="background: linear-gradient(135deg, var(--accent-color), var(--primary-color)); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                            مطعم تجاري
+                        </div>
+                        <div class="card-badge">تجاري</div>
+                    </div>
+                    <h3 class="card-title">خالد - مطعم في حي النزهة</h3>
+                    <p class="card-description">ساعدنا خالد في تأسيس مطعمه الأول في موقع استراتيجي مع دراسة جدوى متكاملة.</p>
+                    <a href="case-study-detail.html?slug=restaurant" class="btn btn-primary" style="width: 100%; text-align: center;">اقرأ القصة</a>
+                </div>
+
+                <!-- Case Study 6 -->
+                <div class="card hover-lift" data-type="investment">
+                    <a href="case-study-detail.html?slug=apartment-building" class="card-link"></a>
+                    <div class="card-image">
+                        <div style="background: linear-gradient(135deg, var(--accent-color), var(--primary-color)); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                            مبنى سكني
+                        </div>
+                        <div class="card-badge">استثماري</div>
+                    </div>
+                    <h3 class="card-title">ناصر - استثمار في مبنى سكني</h3>
+                    <p class="card-description">حقّق ناصر عوائد استثمارية ممتازة من خلال استثماره في مبنى سكني بمساعدة فريقنا الاستشاري.</p>
+                    <a href="case-study-detail.html?slug=apartment-building" class="btn btn-primary" style="width: 100%; text-align: center;">اقرأ القصة</a>
+                </div>
+            </div>
+
+            <div class="view-all">
+                <a href="case-studies.html" class="btn btn-primary">عرض جميع دراسات الحالة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <a href="#" class="footer-link">
+                    <i class="fas fa-map-marker-alt"></i>
+                    جدة، المملكة العربية السعودية
+                </a>
+                <a href="tel:+966552299994" class="footer-link">
+                    <i class="fas fa-phone"></i>
+                    +966 55 229 9994
+                </a>
+                <a href="mailto:eskanalroayaalbayda@gmail.com" class="footer-link">
+                    <i class="fas fa-envelope"></i>
+                    eskanalroayaalbayda@gmail.com
+                </a>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61582482845487" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.snapchat.com/@erbjeddah" target="_blank" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                    <a href="https://www.tiktok.com/@erbjeddah" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://x.com/ERBjeddah" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/@ERBjeddah" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>معرض الصور</h3>
+                <div class="gallery-grid">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=200&h=200&fit=crop" alt="">
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>النشرة الإخبارية</h3>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 1rem;">اشترك في نشرتنا الإخبارية للحصول على آخر العروض والعقارات الجديدة</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="بريدك الإلكتروني">
+                    <button type="submit">اشتراك</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; إسكان الرؤيا البيضاء - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send?phone=966552299994" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // تهيئة النظام
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Functionality
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMenu = document.getElementById('closeMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileDropdownToggles = document.querySelectorAll('.mobile-menu-dropdown .dropdown-toggle');
+
+            // Open mobile menu
+            hamburgerMenu.addEventListener('click', function() {
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            // Close mobile menu
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Close all dropdowns
+                document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+            }
+
+            closeMenu.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+            // Mobile dropdown functionality
+            mobileDropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const dropdownMenu = this.nextElementSibling;
+                    dropdownMenu.classList.toggle('active');
+                });
+            });
+
+            // Filter functionality for case studies
+            const filterButtons = document.querySelectorAll('.filter-container .btn');
+            const caseStudyCards = document.querySelectorAll('.case-studies-grid .card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('btn-primary');
+                        btn.classList.add('btn-outline');
+                    });
+
+                    // Add active class to clicked button
+                    this.classList.remove('btn-outline');
+                    this.classList.add('btn-primary');
+
+                    const filterType = this.getAttribute('data-type');
+
+                    // Filter cards
+                    caseStudyCards.forEach(card => {
+                        if (filterType === 'all' || card.getAttribute('data-type') === filterType) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

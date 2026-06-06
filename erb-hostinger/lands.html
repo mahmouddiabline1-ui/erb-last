@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أراضي سكنية - إسكان الرؤيا البيضاء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5f7f;
+            --secondary-color: #d4af37;
+            --accent-color: #3a7ca5;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* زر الرجوع للصفحة الرئيسية */
+        .back-to-home {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 2px solid var(--primary-color);
+        }
+
+        .back-to-home:hover {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .back-to-home i {
+            font-size: 1.1rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .filters-section {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background: var(--white);
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s;
+            /* إضافة هذه الخصائص لتحسين المظهر على الموبايل */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232c5f7f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: left 1rem center;
+            background-size: 1em;
+            padding-left: 2.5rem;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            /* إضافة هذه الخصائص لتحسين المظهر على الموبايل */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        /* تحسين المظهر على متصفحات Android */
+        @media screen and (-webkit-min-device-pixel-ratio:0) {
+            .filter-select {
+                padding-right: 1rem;
+            }
+        }
+
+        /* تحسين المظهر على متصفح Safari */
+        @media not all and (min-resolution:.001dpcm) {
+            @supports (-webkit-appearance:none) {
+                .filter-select {
+                    padding-right: 1.5rem;
+                }
+            }
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(44, 95, 127, 0.1);
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary-color);
+        }
+
+        .property-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.1);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .property-type {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(44, 95, 127, 0.9);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .property-content {
+            padding: 1.5rem;
+        }
+
+        .property-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .property-price span {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .property-location {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-location i {
+            color: var(--secondary-color);
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 2px solid var(--bg-light);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .feature-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-text {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s;
+            flex: 1;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .stats-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .categories-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .category-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-count {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .land-features {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(44, 95, 127, 0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .page-btn {
+            padding: 0.75rem 1.25rem;
+            border: 2px solid var(--primary-color);
+            background: var(--white);
+            color: var(--primary-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .page-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .page-btn:hover:not(.active) {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .back-to-home {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 1rem;
+                display: inline-flex;
+                align-self: flex-start;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .property-actions {
+                flex-direction: column;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر الرجوع للصفحة الرئيسية -->
+    <a href="index.html" class="back-to-home">
+        <i class="fas fa-arrow-right"></i>
+        الرجوع للرئيسية
+    </a>
+
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <div class="page-header">
+            <h1>أراضي سكنية وتجارية</h1>
+            <p>استثمر في أفضل قطع الأراضي في جدة بمواقع استراتيجية وأسعار منافسة</p>
+        </div>
+
+        <!-- قسم الفلاتر -->
+        <div class="filters-section">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label class="filter-label">نوع الأرض</label>
+                    <select class="filter-select">
+                        <option value="">جميع الأنواع</option>
+                        <option value="residential">سكنية</option>
+                        <option value="commercial">تجارية</option>
+                        <option value="agricultural">زراعية</option>
+                        <option value="industrial">صناعية</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">المساحة</label>
+                    <select class="filter-select">
+                        <option value="">جميع المساحات</option>
+                        <option value="small">أقل من 500 م²</option>
+                        <option value="medium">500 - 1000 م²</option>
+                        <option value="large">أكثر من 1000 م²</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">السعر</label>
+                    <select class="filter-select">
+                        <option value="">جميع الأسعار</option>
+                        <option value="low">أقل من 500,000 ريال</option>
+                        <option value="medium">500,000 - 1,000,000 ريال</option>
+                        <option value="high">أكثر من 1,000,000 ريال</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">الموقع</label>
+                    <select class="filter-select">
+                        <option value="">جميع المواقع</option>
+                        <option value="north">شمال جدة</option>
+                        <option value="south">جنوب جدة</option>
+                        <option value="east">شرق جدة</option>
+                        <option value="west">غرب جدة</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- إحصائيات -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">قطعة أرض متاحة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">42</div>
+                    <div class="stat-label">أرض مباعة هذا الشهر</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">94%</div>
+                    <div class="stat-label">رضا العملاء</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">مشروع تطويري</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- مميزات الأراضي -->
+        <div class="land-features">
+            <h2 style="text-align: center; margin-bottom: 1rem; color: var(--primary-color);">مميزات الأراضي</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 1rem;">أراضينا تتميز بمواقع استراتيجية وخدمات متكاملة</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>مواقع استراتيجية</h4>
+                    <p>مواقع مميزة قريبة من الخدمات</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-contract"></i>
+                    <h4>صكوك سليمة</h4>
+                    <p>صكوك ملكية واضحة ومصدقة</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-road"></i>
+                    <h4>شوارع معبدة</h4>
+                    <p>طرق معبدة وخدمات متوفرة</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tint"></i>
+                    <h4>خدمات متكاملة</h4>
+                    <p>كهرباء وماء وصرف صحي</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- شبكة الأراضي -->
+        <div class="properties-grid">
+            <!-- الأرض 1 -->
+            <div class="property-card">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&h=400&fit=crop" alt="أرض سكنية">
+                    <div class="property-badge">للبيع</div>
+                    <div class="property-type">أرض سكنية</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-price">850,000 <span>ريال</span></div>
+                    <h3 class="property-title">أرض سكنية في حي الروضة</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        حي الروضة، جدة
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div class="feature-text">600 م²</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-road"></i>
+                            <div class="feature-text">واجهتان</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-vector-square"></i>
+                            <div class="feature-text">سكني</div>
+                        </div>
+                    </div>
+                    <div class="property-actions">
+                        <a href="#" class="btn btn-primary">تفاصيل أكثر</a>
+                        <a href="#" class="btn btn-outline">حاسبة التمويل</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأرض 2 -->
+            <div class="property-card">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&h=400&fit=crop" alt="أرض تجارية">
+                    <div class="property-badge">للبيع</div>
+                    <div class="property-type">أرض تجارية</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-price">1,200,000 <span>ريال</span></div>
+                    <h3 class="property-title">أرض تجارية في حي الصفا</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        حي الصفا، جدة
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div class="feature-text">400 م²</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-road"></i>
+                            <div class="feature-text">3 واجهات</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-store"></i>
+                            <div class="feature-text">تجاري</div>
+                        </div>
+                    </div>
+                    <div class="property-actions">
+                        <a href="#" class="btn btn-primary">تفاصيل أكثر</a>
+                        <a href="#" class="btn btn-outline">حاسبة التمويل</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأرض 3 -->
+            <div class="property-card">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1477862096677-87b2741bea93?w=600&h=400&fit=crop" alt="أرض زراعية">
+                    <div class="property-badge">للبيع</div>
+                    <div class="property-type">أرض زراعية</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-price">2,500,000 <span>ريال</span></div>
+                    <h3 class="property-title">أرض زراعية في حي النخيل</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        حي النخيل، جدة
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div class="feature-text">5000 م²</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tint"></i>
+                            <div class="feature-text">بئر ماء</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-seedling"></i>
+                            <div class="feature-text">زراعي</div>
+                        </div>
+                    </div>
+                    <div class="property-actions">
+                        <a href="#" class="btn btn-primary">تفاصيل أكثر</a>
+                        <a href="#" class="btn btn-outline">حاسبة التمويل</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأرض 4 -->
+            <div class="property-card">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&h=400&fit=crop" alt="أرض صناعية">
+                    <div class="property-badge">للإيجار</div>
+                    <div class="property-type">أرض صناعية</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-price">180,000 <span>ريال/سنوياً</span></div>
+                    <h3 class="property-title">أرض صناعية في المدينة الصناعية</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        المدينة الصناعية، جدة
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div class="feature-text">3000 م²</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-industry"></i>
+                            <div class="feature-text">صناعي</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-truck"></i>
+                            <div class="feature-text">مواقع شحن</div>
+                        </div>
+                    </div>
+                    <div class="property-actions">
+                        <a href="#" class="btn btn-primary">تفاصيل أكثر</a>
+                        <a href="#" class="btn btn-outline">حاسبة التمويل</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأرض 5 -->
+            <div class="property-card">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop" alt="أرض استثمارية">
+                    <div class="property-badge">للبيع</div>
+                    <div class="property-type">أرض استثمارية</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-price">3,800,000 <span>ريال</span></div>
+                    <h3 class="property-title">أرض استثمارية في حي الزهراء</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        حي الزهراء، جدة
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div class="feature-text">1200 م²</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="feature-text">استثماري</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-road"></i>
+                            <div class="feature-text">4 واجهات</div>
+                        </div>
+                    </div>
+                    <div class="property-actions">
+                        <a href="#" class="btn btn-primary">تفاصيل أكثر</a>
+                        <a href="#" class="btn btn-outline">حاسبة التمويل</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأرض 6 -->
+            <div class="property-card">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1579033462043-0f11a7862f7d?w=600&h=400&fit=crop" alt="أرض سكنية">
+                    <div class="property-badge">للبيع</div>
+                    <div class="property-type">أرض سكنية</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-price">650,000 <span>ريال</span></div>
+                    <h3 class="property-title">أرض سكنية في حي السلامة</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        حي السلامة، جدة
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div class="feature-text">500 м²</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-road"></i>
+                            <div class="feature-text">واجهتان</div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-home"></i>
+                            <div class="feature-text">سكني</div>
+                        </div>
+                    </div>
+                    <div class="property-actions">
+                        <a href="#" class="btn btn-primary">تفاصيل أكثر</a>
+                        <a href="#" class="btn btn-outline">حاسبة التمويل</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التصنيفات -->
+        <div class="categories-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">أنواع الأراضي</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="category-name">أراضي سكنية</div>
+                    <div class="category-count">84 قطعة</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="category-name">أراضي تجارية</div>
+                    <div class="category-count">32 قطعة</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="category-name">أراضي صناعية</div>
+                    <div class="category-count">18 قطعة</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="category-name">أراضي زراعية</div>
+                    <div class="category-count">22 قطعة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الترقيم -->
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+        </div>
+    </div>
+
+    <script>
+        // تأثيرات تفاعلية بسيطة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثير عند التمرير على الكروت
+            const propertyCards = document.querySelectorAll('.property-card');
+            
+            propertyCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // تأثير الأزرار
+            const buttons = document.querySelectorAll('.btn');
+            
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // تأثير التصنيفات
+            const categoryCards = document.querySelectorAll('.category-card');
+            
+            categoryCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // تأثير بطاقات المميزات
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // تأثير زر الرجوع للصفحة الرئيسية
+            const backButton = document.querySelector('.back-to-home');
+            
+            backButton.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            backButton.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

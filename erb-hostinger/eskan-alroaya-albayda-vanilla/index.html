@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" href="images/logo.png" />
+    <title>إسكان الرؤيا البيضاء - شركة تسويق عقاري</title>
+    
+    <!-- Cairo Arabic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <span>ERB</span>
+                    </div>
+                    <span class="logo-text">إسكان الرؤيا البيضاء</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link active">الرئيسية</a>
+                    <a href="about.html" class="nav-link">من نحن</a>
+                    <a href="properties.html" class="nav-link">العقارات</a>
+                    <a href="calculator.html" class="nav-link">حاسبة التمويل</a>
+                    <a href="contact.html" class="nav-link">اتصل بنا</a>
+                    <a href="dashboard.html" class="nav-link">لوحة التحكم</a>
+                    <a href="property-manager.html" class="nav-link">مدير العقارات</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="cta-desktop">
+                    <a href="contact.html" class="btn btn-primary">ابدأ الآن</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" aria-label="القائمة">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu">
+                <nav class="nav-mobile">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="about.html" class="nav-link">من نحن</a>
+                    <a href="properties.html" class="nav-link">العقارات</a>
+                    <a href="calculator.html" class="nav-link">حاسبة التمويل</a>
+                    <a href="contact.html" class="nav-link">اتصل بنا</a>
+                    <a href="dashboard.html" class="nav-link">لوحة التحكم</a>
+                    <a href="property-manager.html" class="nav-link">مدير العقارات</a>
+                    <a href="contact.html" class="btn btn-primary mobile-cta">ابدأ الآن</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <!-- Background Image with Parallax -->
+            <div class="hero-background">
+                <div class="hero-overlay"></div>
+                <div class="hero-pattern"></div>
+            </div>
+
+            <!-- Floating Gold Accents -->
+            <div class="floating-accent accent-1"></div>
+            <div class="floating-accent accent-2"></div>
+
+            <!-- Content -->
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="title-line">نحول رؤيتك</span>
+                        <span class="title-line gradient-text">إلى واقع عقاري</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        استكشف مجموعتنا الحصرية من العقارات الفاخرة، المصممة للارتقاء بأسلوب حياتك وتحقيق تطلعاتك
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="hero-buttons">
+                        <a href="#properties" class="btn btn-secondary btn-large">
+                            ابدأ الآن
+                            <svg class="btn-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn btn-outline btn-large">
+                            تواصل معنا
+                        </a>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <div class="search-form">
+                            <!-- Property Type Dropdown -->
+                            <div class="search-field">
+                                <select id="propertyType" class="search-select">
+                                    <option value="">نوع العقار</option>
+                                    <option value="شقة">شقة</option>
+                                    <option value="فيلا">فيلا</option>
+                                    <option value="منزل">منزل</option>
+                                    <option value="عمارة">عمارة</option>
+                                    <option value="أرض">أرض</option>
+                                    <option value="محل">محل تجاري</option>
+                                </select>
+                            </div>
+
+                            <!-- Neighborhood Dropdown -->
+                            <div class="search-field">
+                                <select id="neighborhood" class="search-select">
+                                    <option value="">الحي</option>
+                                    <option value="النزهة">النزهة</option>
+                                    <option value="الصفا">الصفا</option>
+                                    <option value="النعيم">النعيم</option>
+                                    <option value="الحمراء">الحمراء</option>
+                                    <option value="الروضة">الروضة</option>
+                                    <option value="الكورنيش">الكورنيش</option>
+                                    <option value="الزهراء">الزهراء</option>
+                                    <option value="السلامة">السلامة</option>
+                                    <option value="المرجان">المرجان</option>
+                                </select>
+                            </div>
+
+                            <!-- Search Type Tabs -->
+                            <div class="search-tabs">
+                                <button class="search-tab active" data-type="شراء">شراء</button>
+                                <button class="search-tab" data-type="إيجار">إيجار</button>
+                            </div>
+
+                            <!-- Search Button -->
+                            <button class="btn btn-secondary search-btn">
+                                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                                    <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span class="search-text">بحث</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Stats Section -->
+            <div class="hero-stats">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="500">0</div>
+                            <div class="stat-label">عقار مباع</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="1000">0</div>
+                            <div class="stat-label">عميل سعيد</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="10">0</div>
+                            <div class="stat-label">سنوات خبرة</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="4.9">0</div>
+                            <div class="stat-label">تقييم العملاء</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <!-- Text Content -->
+                    <div class="about-text">
+                        <h2 class="section-title">من نحن</h2>
+                        <p class="about-description">
+                            في قلب مدينة جدة النابض بالحياة، ولدت "إسكان الرؤيا البيضاء". لم نأت لنكون مجرد شركة تسويق عقاري أخرى، بل لنبني منظومة تسويقية صافية، شفافة، وفعّالة، تحول المشاريع إلى منجزات حقيقية، والأحلام إلى منازل حقيقية.
+                        </p>
+                        
+                        <div class="features-list">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">نحن لا نبيع العقارات، بل نبني شراكات مستدامة</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">نقف بجانب كل عميل كمستشار أمين</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">نحول الأحلام إلى منازل حقيقية</span>
+                            </div>
+                        </div>
+
+                        <a href="#about" class="btn btn-accent">
+                            تعرف علينا أكثر
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="about-image">
+                        <div class="image-container">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1973" alt="عن الشركة" class="about-img">
+                            <div class="image-overlay"></div>
+                        </div>
+                        
+                        <!-- Floating Card -->
+                        <div class="floating-card">
+                            <div class="card-content">
+                                <div class="card-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="card-text">
+                                    <p class="card-number">+500</p>
+                                    <p class="card-label">عقار مباع</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Properties Section -->
+        <section id="properties" class="properties">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">عقاراتنا المميزة</div>
+                    <h2 class="section-title">العقارات المميزة</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-description">
+                        اكتشف مجموعة مختارة من أفضل العقارات الفاخرة المتاحة حالياً
+                    </p>
+                </div>
+
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- Properties will be loaded dynamically -->
+                </div>
+
+                <div class="section-footer">
+                    <a href="#properties" class="btn btn-secondary btn-large">
+                        عرض جميع العقارات
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">خدماتنا</h2>
+                    <p class="section-description">
+                        نقدم مجموعة شاملة من الخدمات العقارية المتخصصة
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">بيع العقارات</h3>
+                        <p class="service-description">نساعدك في بيع عقارك بأفضل الأسعار وأسرع الطرق</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 16V8C20.9996 7.64927 20.9071 7.30481 20.7315 7.00116C20.556 6.69751 20.3037 6.44536 20 6.26L13 2.26C12.696 2.07538 12.3511 1.98291 12 1.98291C11.6489 1.98291 11.304 2.07538 11 2.26L4 6.26C3.69626 6.44536 3.44398 6.69751 3.26846 7.00116C3.09294 7.30481 3.00036 7.64927 3 8V16C3.00036 16.3507 3.09294 16.6952 3.26846 16.9988C3.44398 17.3025 3.69626 17.5546 4 17.74L11 21.74C11.304 21.9246 11.6489 22.0171 12 22.0171C12.3511 22.0171 12.696 21.9246 13 21.74L20 17.74C20.3037 17.5546 20.556 17.3025 20.7315 16.9988C20.9071 16.6952 20.9996 16.3507 21 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.5 4.21L12 6.81L16.5 4.21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.5 19.79V14.6L3 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M21 12L16.5 14.6V19.79" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3.27 6.96L12 12.01L20.73 6.96" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 22.08V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">شراء العقارات</h3>
+                        <p class="service-description">نبحث عن العقار المثالي الذي يناسب احتياجاتك وميزانيتك</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">إدارة العقارات</h3>
+                        <p class="service-description">نقدم خدمات إدارة شاملة لعقاراتك الاستثمارية</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">الاستشارات العقارية</h3>
+                        <p class="service-description">نقدم استشارات متخصصة في جميع الأمور العقارية</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2 class="section-title">تواصل معنا</h2>
+                        <p class="contact-description">
+                            نحن هنا لمساعدتك في تحقيق أحلامك العقارية. تواصل معنا اليوم!
+                        </p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M8 12H16M12 8V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>العنوان</h4>
+                                    <p>جدة، المملكة العربية السعودية</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M22 16.92V19.92C22.0011 20.1985 21.9441 20.4742 21.8325 20.7293C21.7209 20.9844 21.5573 21.2136 21.3521 21.4019C21.1468 21.5901 20.9046 21.7335 20.6407 21.8227C20.3769 21.9119 20.0974 21.9451 19.82 21.92C16.7428 21.5856 13.787 20.5341 11.19 18.85C8.77382 17.3147 6.72533 15.2662 5.18999 12.85C3.49997 10.2412 2.44824 7.27099 2.11999 4.18C2.095 3.90347 2.12787 3.62476 2.21649 3.36162C2.30512 3.09849 2.44756 2.85669 2.63476 2.65162C2.82196 2.44655 3.0498 2.28271 3.30379 2.17052C3.55777 2.05833 3.83233 2.00026 4.10999 2H7.10999C7.59531 1.99522 8.06679 2.16708 8.43376 2.48353C8.80073 2.79999 9.04007 3.23945 9.10999 3.72C9.23662 4.68007 9.47144 5.62273 9.80999 6.53C9.94454 6.88792 9.97366 7.27691 9.89391 7.65088C9.81415 8.02485 9.62886 8.36811 9.35999 8.64L8.08999 9.91C9.51355 12.4135 11.5865 14.4864 14.09 15.91L15.36 14.64C15.6319 14.3711 15.9751 14.1858 16.3491 14.1061C16.7231 14.0263 17.1121 14.0555 17.47 14.19C18.3773 14.5286 19.3199 14.7634 20.28 14.89C20.7658 14.9595 21.2094 15.2032 21.5265 15.5775C21.8437 15.9518 22.0122 16.4296 22 16.92Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>الهاتف</h4>
+                                    <p>+966 50 123 4567</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>البريد الإلكتروني</h4>
+                                    <p>info@eskan-alroaya.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-group">
+                                <input type="text" id="name" name="name" class="form-input" placeholder="الاسم الكامل" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" class="form-input" placeholder="البريد الإلكتروني" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="phone" name="phone" class="form-input" placeholder="رقم الهاتف">
+                            </div>
+                            <div class="form-group">
+                                <select id="service" name="service" class="form-select">
+                                    <option value="">نوع الخدمة</option>
+                                    <option value="بيع">بيع عقار</option>
+                                    <option value="شراء">شراء عقار</option>
+                                    <option value="إيجار">إيجار عقار</option>
+                                    <option value="استشارة">استشارة عقارية</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" name="message" class="form-textarea" placeholder="رسالتك" rows="5"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-large form-submit">
+                                إرسال الرسالة
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <span>ERB</span>
+                        </div>
+                        <span class="logo-text">إسكان الرؤيا البيضاء</span>
+                    </div>
+                    <p class="footer-description">
+                        شركة تسويق عقاري رائدة في المملكة العربية السعودية، نقدم خدمات عقارية متخصصة وعالية الجودة.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#properties">العقارات</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">خدماتنا</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">بيع العقارات</a></li>
+                        <li><a href="#services">شراء العقارات</a></li>
+                        <li><a href="#services">إدارة العقارات</a></li>
+                        <li><a href="#services">الاستشارات</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">تواصل معنا</h4>
+                    <div class="footer-contact">
+                        <p>جدة، المملكة العربية السعودية</p>
+                        <p>+966 50 123 4567</p>
+                        <p>info@eskan-alroaya.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 إسكان الرؤيا البيضاء. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/966501234567" class="whatsapp-btn" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.525 3.488" fill="currentColor"/>
+        </svg>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 19V5M5 12L12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

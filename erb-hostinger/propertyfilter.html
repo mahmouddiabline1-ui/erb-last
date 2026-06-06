@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>تفاصيل العقار - إسكان الرؤيا البيضاء</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a3a52;
+            --secondary-color: #d4af37;
+            --accent-color: #2c5f7f;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(26, 58, 82, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--secondary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .hamburger-menu:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            background: var(--primary-color);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .mobile-menu-header .logo {
+            flex: 1;
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .close-menu:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu-content {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .mobile-menu-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .mobile-menu-link:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-link i:first-child {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-menu-dropdown {
+            position: relative;
+        }
+
+        .mobile-dropdown-menu {
+            background: var(--bg-light);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .mobile-dropdown-menu.active {
+            display: block;
+        }
+
+        .mobile-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem 0.75rem 3rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .mobile-dropdown-item:hover {
+            background: rgba(212,175,55,0.1);
+            color: var(--primary-color);
+        }
+
+        .mobile-dropdown-item i {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--white);
+            min-width: 200px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .dropdown-item i {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* صفحة تفاصيل العقار */
+        .property-detail-section {
+            padding: 6rem 2rem 4rem;
+            background: var(--bg-light);
+            min-height: 100vh;
+        }
+
+        .property-detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .property-detail-main {
+            grid-column: 1;
+        }
+
+        .property-sidebar {
+            grid-column: 2;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--white);
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .property-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .property-detail-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .property-detail-location {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-detail-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            text-align: left;
+        }
+
+        .property-detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .property-detail-gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .property-main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .property-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .property-thumbnail {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .property-thumbnail:hover, .property-thumbnail.active {
+            border-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .property-detail-info {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .property-info-section {
+            margin-bottom: 2rem;
+        }
+
+        .property-info-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .property-features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .property-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+        }
+
+        .property-feature i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        .property-feature span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .property-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .property-action-btn {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .property-action-btn.primary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .property-action-btn.primary:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .property-action-btn.secondary {
+            background: var(--primary-color);
+            color: var(--white);
+            border: 2px solid var(--primary-color);
+        }
+
+        .property-action-btn.secondary:hover {
+            background: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .agent-info {
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .agent-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--secondary-color);
+        }
+
+        .agent-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .agent-role {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .agent-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .contact-item i {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-item:hover i {
+            color: var(--primary-color);
+        }
+
+        .quick-links {
+            list-style: none;
+        }
+
+        .quick-link {
+            margin-bottom: 0.75rem;
+        }
+
+        .quick-link a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .quick-link a:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .quick-link i {
+            color: var(--secondary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* العقارات المشابهة */
+        .similar-properties {
+            margin-top: 4rem;
+            grid-column: 1 / -1;
+        }
+
+        .similar-properties-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .similar-properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .similar-property-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .similar-property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .similar-property-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .similar-property-content {
+            padding: 1.5rem;
+        }
+
+        .similar-property-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .similar-property-location {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .similar-property-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .similar-property-features {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid var(--bg-light);
+        }
+
+        .similar-property-feature {
+            text-align: center;
+            flex: 1;
+        }
+
+        .similar-property-feature i {
+            color: var(--secondary-color);
+            margin-left: 0.5rem;
+        }
+
+        .similar-property-feature span {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary-color);
+            padding-right: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .newsletter-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-input button {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-input button:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.1);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            z-index: 999;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.6);
+        }
+
+        .whatsapp-btn i {
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        /* تنسيقات متجاوبة */
+        @media (max-width: 1024px) {
+            .property-detail-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .property-sidebar {
+                grid-column: 1;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .sidebar-card {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: block;
+            }
+
+            .property-detail-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .property-detail-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .property-actions {
+                flex-direction: column;
+            }
+
+            .similar-properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .property-detail-title {
+                font-size: 1.8rem;
+            }
+
+            .property-thumbnails {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .property-sidebar {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .property-features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .property-detail-section {
+                padding: 5rem 1rem 2rem;
+            }
+            
+            .property-detail-header {
+                padding: 1.5rem;
+            }
+            
+            .property-detail-title {
+                font-size: 1.5rem;
+            }
+            
+            .property-detail-price {
+                font-size: 1.5rem;
+            }
+            
+            .property-main-image {
+                height: 250px;
+            }
+            
+            .property-thumbnails {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .property-thumbnail {
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <span>ERB</span>
+                </div>
+                <span class="logo-text">إسكان الرؤيا البيضاء</span>
+            </a>
+
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="dropdown">
+                    <a href="property-list.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-building"></i>
+                        العقارات
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="department.html" class="dropdown-item">
+                            <i class="fas fa-building"></i>
+                            شقق
+                        </a>
+                        <a href="villas.html" class="dropdown-item">
+                            <i class="fas fa-home"></i>
+                            فلل
+                        </a>
+                        <a href="lands.html" class="dropdown-item">
+                            <i class="fas fa-map"></i>
+                            أراضي
+                        </a>
+                        <a href="residential.html" class="dropdown-item">
+                            <i class="fas fa-city"></i>
+                            مشروع سكني
+                        </a>
+                        <a href="industrial.html" class="dropdown-item">
+                            <i class="fas fa-industry"></i>
+                            صناعي
+                        </a>
+                    </div>
+                </li>
+                <li><a href="calculator.html" class="nav-link"><i class="fas fa-calculator"></i> حاسبة التمويل</a></li>
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                <li><a href="blog.html" class="nav-link"><i class="fas fa-blog"></i> المدونة</a></li>
+                <li><a href="case-studies.html" class="nav-link"><i class="fas fa-file-alt"></i> دراسات الحاله</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> تعرف علينا</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span>ERB</span>
+                </div>
+                <span class="logo-text">إسكان الرؤيا البيضاء</span>
+            </div>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-link">
+                <i class="fas fa-home"></i>
+                الرئيسية
+            </a>
+            <div class="mobile-menu-dropdown">
+                <button class="mobile-menu-link dropdown-toggle">
+                    <i class="fas fa-building"></i>
+                    العقارات
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-menu">
+                    <a href="department.html" class="mobile-dropdown-item">
+                        <i class="fas fa-building"></i>
+                        شقق
+                    </a>
+                    <a href="villas.html" class="mobile-dropdown-item">
+                        <i class="fas fa-home"></i>
+                        فلل
+                    </a>
+                    <a href="lands.html" class="mobile-dropdown-item">
+                        <i class="fas fa-map"></i>
+                        أراضي
+                    </a>
+                    <a href="residential.html" class="mobile-dropdown-item">
+                        <i class="fas fa-city"></i>
+                        مشروع سكني
+                    </a>
+                    <a href="industrial.html" class="mobile-dropdown-item">
+                        <i class="fas fa-industry"></i>
+                        صناعي
+                    </a>
+                </div>
+            </div>
+            <a href="calculator.html" class="mobile-menu-link">
+                <i class="fas fa-calculator"></i>
+                حاسبة التمويل
+            </a>
+            <a href="dashboard.html" class="mobile-menu-link">
+                <i class="fas fa-tachometer-alt"></i>
+                لوحة التحكم
+            </a>
+            <a href="blog.html" class="mobile-menu-link">
+                <i class="fas fa-blog"></i>
+                المدونة
+            </a>
+<a href="case-studies.html" class="mobile-menu-link">
+    <i class="fas fa-file-alt"></i>
+    دراسات الحالة
+</a>
+<a href="about.html" class="mobile-menu-link">
+    <i class="fas fa-info-circle"></i>
+    تعرف علينا
+</a>
+            <a href="contact.html" class="mobile-menu-link">
+                <i class="fas fa-envelope"></i>
+                اتصل بنا
+            </a>
+        </div>
+    </div>
+
+    <!-- صفحة تفاصيل العقار -->
+    <section class="property-detail-section">
+        <div class="property-detail-container">
+            <div class="property-detail-main">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </a>
+
+                <div class="property-detail-header">
+                    <div>
+                        <h1 class="property-detail-title" id="detailTitle">شقة فاخرة في حي الروضة</h1>
+                        <div class="property-detail-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="detailLocation">حي الروضة، جدة</span>
+                        </div>
+                    </div>
+                    <div class="property-detail-price" id="detailPrice">800,000 ريال</div>
+                </div>
+
+                <div class="property-detail-content">
+                    <div class="property-detail-gallery">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=600&fit=crop" alt="صورة العقار" class="property-main-image" id="mainImage">
+                        <div class="property-thumbnails">
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=200&h=150&fit=crop" alt="صورة العقار" class="property-thumbnail active">
+                            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=200&h=150&fit=crop" alt="صورة العقار" class="property-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=200&h=150&fit=crop" alt="صورة العقار" class="property-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=200&h=150&fit=crop" alt="صورة العقار" class="property-thumbnail">
+                        </div>
+                    </div>
+
+                    <div class="property-detail-info">
+                        <div class="property-info-section">
+                            <h3 class="property-info-title">تفاصيل العقار</h3>
+                            <div class="property-features-grid" id="detailFeatures">
+                                <!-- سيتم تعبئة الميزات ديناميكياً -->
+                            </div>
+                        </div>
+
+                        <div class="property-info-section">
+                            <h3 class="property-info-title">الوصف</h3>
+                            <p class="property-description" id="detailDescription">
+                                شقة فاخرة في حي الروضة المتميز بموقع استراتيجي قريب من الخدمات والمرافق. الشقة تتكون من 3 غرف نوم وصالتين و2 حمام ومطبخ مجهز بالكامل. تتميز الشقة بتصميم داخلي راقي وإطلالة جميلة. السعر يشمل رسوم التسجيل والضرائب.
+                            </p>
+                        </div>
+
+                        <div class="property-actions">
+                            <a href="#" class="property-action-btn primary" id="calculatorLink">
+                                <i class="fas fa-calculator"></i>
+                                حاسبة التمويل
+                            </a>
+                            <a href="contact.html" class="property-action-btn secondary">
+                                <i class="fas fa-phone"></i>
+                                اتصل بنا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="property-sidebar">
+                <!-- معلومات الوسيط -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">معلومات الوسيط</h3>
+                    <div class="agent-info">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&h=150&fit=crop&crop=face" alt="صورة الوسيط" class="agent-avatar">
+                        <h4 class="agent-name">أحمد محمد</h4>
+                        <p class="agent-role">وسيط عقاري معتمد</p>
+                        <div class="agent-contact">
+                            <a href="tel:+966552299994" class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+966 55 229 9994</span>
+                            </a>
+                            <a href="https://api.whatsapp.com/send?phone=966552299994" class="contact-item">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>واتساب</span>
+                            </a>
+                            <a href="mailto:ahmed@erb.com" class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>البريد الإلكتروني</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">روابط سريعة</h3>
+                    <ul class="quick-links">
+                        <li class="quick-link">
+                            <a href="calculator.html" id="quickCalculatorLink">
+                                <i class="fas fa-calculator"></i>
+                                حاسبة التمويل العقاري
+                            </a>
+                        </li>
+                        <li class="quick-link">
+                            <a href="property-list.html">
+                                <i class="fas fa-building"></i>
+                                تصفح جميع العقارات
+                            </a>
+                        </li>
+                        <li class="quick-link">
+                            <a href="contact.html">
+                                <i class="fas fa-headset"></i>
+                                طلب استشارة مجانية
+                            </a>
+                        </li>
+                        <li class="quick-link">
+                            <a href="dashboard.html">
+                                <i class="fas fa-chart-line"></i>
+                                متابعة استثماراتك
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- العقارات المشابهة -->
+            <div class="similar-properties">
+                <h2 class="similar-properties-title">عقارات مشابهة</h2>
+                <div class="similar-properties-grid" id="similarProperties">
+                    <!-- سيتم تعبئة العقارات المشابهة ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <a href="#" class="footer-link">
+                    <i class="fas fa-map-marker-alt"></i>
+                    جدة، المملكة العربية السعودية
+                </a>
+                <a href="tel:+966552299994" class="footer-link">
+                    <i class="fas fa-phone"></i>
+                    +966 55 229 9994
+                </a>
+                <a href="mailto:eskanalroayaalbayda@gmail.com" class="footer-link">
+                    <i class="fas fa-envelope"></i>
+                    eskanalroayaalbayda@gmail.com
+                </a>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61582482845487" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.snapchat.com/@erbjeddah" target="_blank" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                    <a href="https://www.tiktok.com/@erbjeddah" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://x.com/ERBjeddah" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/@ERBjeddah" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>معرض الصور</h3>
+                <div class="gallery-grid">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=200&h=200&fit=crop" alt="">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=200&h=200&fit=crop" alt="">
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>النشرة الإخبارية</h3>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 1rem;">اشترك في نشرتنا الإخبارية للحصول على آخر العروض والعقارات الجديدة</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="بريدك الإلكتروني">
+                    <button type="submit">اشتراك</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; إسكان الرؤيا البيضاء - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send?phone=966552299994" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // بيانات العقارات
+        const propertiesData = {
+            apartments: [
+                { 
+                    id: 1, 
+                    type: 'شقة', 
+                    title: 'شقة فاخرة في حي الروضة', 
+                    location: 'حي الروضة، جدة', 
+                    area: 150, 
+                    rooms: 3, 
+                    bathrooms: 2, 
+                    price: 800000, 
+                    status: 'جاهز',
+                    floor: 'الثاني',
+                    description: 'شقة فاخرة في حي الروضة المتميز بموقع استراتيجي قريب من الخدمات والمرافق. الشقة تتكون من 3 غرف نوم وصالتين و2 حمام ومطبخ مجهز بالكامل. تتميز الشقة بتصميم داخلي راقي وإطلالة جميلة. السعر يشمل رسوم التسجيل والضرائب.',
+                    images: [
+                        'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=600&fit=crop',
+                        'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop',
+                        'https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&h=600&fit=crop',
+                        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop'
+                    ]
+                },
+                { 
+                    id: 2, 
+                    type: 'شقة', 
+                    title: 'شقة راقية في حي الصفا', 
+                    location: 'حي الصفا، جدة', 
+                    area: 120, 
+                    rooms: 2, 
+                    bathrooms: 2, 
+                    price: 650000, 
+                    status: 'جاهز',
+                    floor: 'الرابع',
+                    description: 'شقة راقية في حي الصفا الراقي، تتكون من غرفتين نوم وصالة وحمامين ومطبخ مفتوح. الشقة تتميز بإطلالة جميلة وتصميم عصري. قريبة من المرافق والخدمات.',
+                    images: [
+                        'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=600&fit=crop',
+                        'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop'
+                    ]
+                },
+                { 
+                    id: 3, 
+                    type: 'شقة', 
+                    title: 'شقة دوبلكس في حي النخيل', 
+                    location: 'حي النخيل، جدة', 
+                    area: 180, 
+                    rooms: 3, 
+                    bathrooms: 3, 
+                    price: 950000, 
+                    status: 'جاهز',
+                    floor: 'الأول والثاني',
+                    description: 'شقة دوبلكس فاخرة في حي النخيل، تتكون من 3 غرف نوم و3 حمامات وصالتين ومطبخ راقي. الشقة تتميز بتصميم فريد وإطلالة بانورامية.',
+                    images: [
+                        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop',
+                        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop'
+                    ]
+                }
+            ],
+            villas: [
+                { 
+                    id: 4, 
+                    type: 'فيلا', 
+                    title: 'فيلا عائلية في حي الصفا', 
+                    location: 'حي الصفا، جدة', 
+                    area: 280, 
+                    rooms: 5, 
+                    bathrooms: 4, 
+                    price: 2500000, 
+                    status: 'جاهز',
+                    floors: 2,
+                    garden: 'كبيرة',
+                    description: 'فيلا عائلية فاخرة في حي الصفا الراقي، تتكون من 5 غرف نوم و4 حمامات وصالة كبيرة ومطبخ مجهز وحديقة خاصة. الفيلا تتميز بتصميم عصري ومساحات واسعة وإطلالة خلابة.',
+                    images: [
+                        'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop'
+                    ]
+                },
+                { 
+                    id: 5, 
+                    type: 'فيلا', 
+                    title: 'فيلا فاخرة في حي الروضة', 
+                    location: 'حي الروضة، جدة', 
+                    area: 350, 
+                    rooms: 6, 
+                    bathrooms: 5, 
+                    price: 3200000, 
+                    status: 'جاهز',
+                    floors: 2,
+                    garden: 'كبيرة',
+                    description: 'فيلا فاخرة في حي الروضة المتميز، تتكون من 6 غرف نوم و5 حمامات وصالتين ومطبخين وحديقة خاصة مع مسبح. الفيلا تتميز بتصميم فاخر ومرافق متكاملة.',
+                    images: [
+                        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop'
+                    ]
+                }
+            ],
+            lands: [
+                { 
+                    id: 6, 
+                    type: 'أرض', 
+                    title: 'أرض سكنية في حي الزهراء', 
+                    location: 'حي الزهراء، جدة', 
+                    area: 600, 
+                    price: 1800000, 
+                    status: 'جاهز',
+                    landType: 'سكنية',
+                    permit: 'مصرح بها',
+                    streetFaces: 2,
+                    description: 'أرض سكنية مميزة في حي الزهراء، مساحة الأرض 600 متر مربع، واجهتان على الشارع، مصرح بها للبناء السكني. الموقع استراتيجي قريب من الخدمات والمرافق الأساسية.',
+                    images: [
+                        'https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&h=600&fit=crop'
+                    ]
+                }
+            ]
+        };
+
+        // Mobile Menu Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Elements
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMenu = document.getElementById('closeMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileDropdownToggles = document.querySelectorAll('.mobile-menu-dropdown .dropdown-toggle');
+
+            // Open mobile menu
+            hamburgerMenu.addEventListener('click', function() {
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            // Close mobile menu
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Close all dropdowns
+                document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+            }
+
+            closeMenu.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+            // Mobile dropdown functionality
+            mobileDropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const dropdownMenu = this.nextElementSibling;
+                    dropdownMenu.classList.toggle('active');
+                });
+            });
+
+            // تحميل بيانات العقار من الـ URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const propertyId = parseInt(urlParams.get('id'));
+            const propertyType = urlParams.get('type');
+            
+            if (propertyId && propertyType && propertiesData[propertyType]) {
+                const property = propertiesData[propertyType].find(p => p.id === propertyId);
+                if (property) {
+                    loadPropertyDetail(property);
+                    loadSimilarProperties(property);
+                    
+                    // تحديث رابط حاسبة التمويل
+                    const calculatorLink = document.getElementById('calculatorLink');
+                    const quickCalculatorLink = document.getElementById('quickCalculatorLink');
+                    const calculatorUrl = `calculator.html?propertyId=${property.id}&type=${propertyType}&price=${property.price}`;
+                    
+                    calculatorLink.href = calculatorUrl;
+                    quickCalculatorLink.href = calculatorUrl;
+                }
+            } else {
+                // عرض عقار افتراضي إذا لم يتم تحديد ID
+                const defaultProperty = propertiesData.apartments[0];
+                loadPropertyDetail(defaultProperty);
+                loadSimilarProperties(defaultProperty);
+            }
+
+            // إضافة أحداث للصور المصغرة
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('property-thumbnail')) {
+                    const mainImage = document.getElementById('mainImage');
+                    mainImage.src = e.target.src;
+                    
+                    document.querySelectorAll('.property-thumbnail').forEach(thumb => {
+                        thumb.classList.remove('active');
+                    });
+                    e.target.classList.add('active');
+                }
+            });
+        });
+
+        // دالة تحميل تفاصيل العقار
+        function loadPropertyDetail(property) {
+            document.getElementById('detailTitle').textContent = property.title;
+            document.getElementById('detailLocation').textContent = property.location;
+            document.getElementById('detailPrice').textContent = `${property.price.toLocaleString()} ريال`;
+            document.getElementById('detailDescription').textContent = property.description;
+            
+            // تحديث الصور
+            const mainImage = document.getElementById('mainImage');
+            const thumbnails = document.querySelectorAll('.property-thumbnail');
+            
+            if (property.images && property.images.length > 0) {
+                mainImage.src = property.images[0];
+                
+                thumbnails.forEach((thumb, index) => {
+                    if (property.images[index]) {
+                        thumb.src = property.images[index];
+                        thumb.style.display = 'block';
+                    } else {
+                        thumb.style.display = 'none';
+                    }
+                });
+            }
+            
+            // تحديث الميزات
+            const featuresContainer = document.getElementById('detailFeatures');
+            let featuresHTML = '';
+            
+            switch(property.type) {
+                case 'شقة':
+                    featuresHTML = `
+                        <div class="property-feature">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <span>المساحة: ${property.area} م²</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-bed"></i>
+                            <span>عدد الغرف: ${property.rooms}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-bath"></i>
+                            <span>عدد الحمامات: ${property.bathrooms}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-layer-group"></i>
+                            <span>الطابق: ${property.floor}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-home"></i>
+                            <span>نوع العقار: ${property.type}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>الحالة: ${property.status}</span>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'فيلا':
+                    featuresHTML = `
+                        <div class="property-feature">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <span>المساحة: ${property.area} م²</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-bed"></i>
+                            <span>عدد الغرف: ${property.rooms}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-bath"></i>
+                            <span>عدد الحمامات: ${property.bathrooms}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-home"></i>
+                            <span>عدد الأدوار: ${property.floors}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-tree"></i>
+                            <span>الحديقة: ${property.garden}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>الحالة: ${property.status}</span>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'أرض':
+                    featuresHTML = `
+                        <div class="property-feature">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <span>المساحة: ${property.area} م²</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-tag"></i>
+                            <span>نوع الأرض: ${property.landType}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-file-alt"></i>
+                            <span>التصريح: ${property.permit}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-road"></i>
+                            <span>عدد الواجهات: ${property.streetFaces}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-home"></i>
+                            <span>نوع العقار: ${property.type}</span>
+                        </div>
+                        <div class="property-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>الحالة: ${property.status}</span>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            featuresContainer.innerHTML = featuresHTML;
+        }
+
+        // دالة تحميل العقارات المشابهة
+        function loadSimilarProperties(property) {
+            const similarContainer = document.getElementById('similarProperties');
+            let similarProperties = [];
+            
+            // البحث عن عقارات من نفس النوع
+            for (const category in propertiesData) {
+                propertiesData[category].forEach(p => {
+                    if (p.type === property.type && p.id !== property.id) {
+                        similarProperties.push(p);
+                    }
+                });
+            }
+            
+            // إذا لم توجد عقارات مشابهة من نفس النوع، عرض أي عقارات أخرى
+            if (similarProperties.length === 0) {
+                for (const category in propertiesData) {
+                    propertiesData[category].forEach(p => {
+                        if (p.id !== property.id) {
+                            similarProperties.push(p);
+                        }
+                    });
+                }
+            }
+            
+            // عرض أول 3 عقارات مشابهة
+            similarProperties = similarProperties.slice(0, 3);
+            
+            if (similarProperties.length === 0) {
+                similarContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-light);">
+                        <p>لا توجد عقارات مشابهة حالياً</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            similarContainer.innerHTML = similarProperties.map(p => {
+                const typeMap = {
+                    'شقة': 'apartments',
+                    'فيلا': 'villas',
+                    'أرض': 'lands'
+                };
+                
+                return `
+                    <a href="propertyfilter.html?id=${p.id}&type=${typeMap[p.type]}" class="similar-property-card">
+                        <img src="${p.images[0]}" alt="${p.title}" class="similar-property-image">
+                        <div class="similar-property-content">
+                            <h4 class="similar-property-title">${p.title}</h4>
+                            <div class="similar-property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${p.location}</span>
+                            </div>
+                            <div class="similar-property-price">${p.price.toLocaleString()} ريال</div>
+                            <div class="similar-property-features">
+                                <div class="similar-property-feature">
+                                    <i class="fas fa-expand-arrows-alt"></i>
+                                    <span>${p.area} م²</span>
+                                </div>
+                                ${p.rooms ? `
+                                <div class="similar-property-feature">
+                                    <i class="fas fa-bed"></i>
+                                    <span>${p.rooms} غرف</span>
+                                </div>
+                                ` : ''}
+                                ${p.bathrooms ? `
+                                <div class="similar-property-feature">
+                                    <i class="fas fa-bath"></i>
+                                    <span>${p.bathrooms} حمام</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
